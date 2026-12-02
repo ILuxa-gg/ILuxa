@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Илья Белоусов — Фотограф | Портфолио</title>
+  <meta name="description" content="Фотограф Илья Белоусов. Более 2000 съёмок. Машины, пейзажи, концерты, заброшенные места.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050505;
+      --bg-soft: #0e0e0e;
+      --bg-card: #121212;
+      --text: #f0f0f0;
+      --text-muted: #8a8a8a;
+      --accent: #ffffff;
+      --accent-dim: #c0c0c0;
+      --border: #2a2a2a;
+      --border-light: #3a3a3a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(ellipse at 20% 10%, rgba(255,255,255,0.03) 0%, transparent 40%),
+        radial-gradient(ellipse at 80% 90%, rgba(255,255,255,0.02) 0%, transparent 40%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+      font-weight: 300;
+    }
+
+    /* Gothic decorative corners */
+    .gothic-ornament {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .gothic-ornament.top-left {
+      top: 20px; left: 20px;
+    }
+    .gothic-ornament.top-right {
+      top: 20px; right: 20px;
+      transform: scaleX(-1);
+    }
+    .gothic-ornament.bottom-left {
+      bottom: 20px; left: 20px;
+      transform: scaleY(-1);
+    }
+    .gothic-ornament.bottom-right {
+      bottom: 20px; right: 20px;
+      transform: scale(-1);
+    }
+
+    h1, h2, h3, .logo, .section-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 400;
+      letter-spacing: 2px;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(5, 5, 5, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 1.05rem;
+      letter-spacing: 1.5px;
+    }
+
+    .logo svg {
+      width: 26px;
+      height: 26px;
+      fill: var(--accent);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 36px;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.25s;
+      position: relative;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--accent);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.3s;
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+      width: 100%;
+    }
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .burger span {
+      width: 24px;
+      height: 1.5px;
+      background: var(--text);
+      transition: 0.3s;
+    }
+
+    /* Hero */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 110px 24px 70px;
+      background: 
+        radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.03) 0%, transparent 55%),
+        var(--bg);
+      position: relative;
+    }
+
+    #home::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 60%, var(--bg) 100%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.6rem, 7vw, 4.2rem);
+      font-weight: 400;
+      letter-spacing: 4px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .hero-content h1 span {
+      display: block;
+      font-size: 0.55em;
+      letter-spacing: 8px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      font-weight: 400;
+    }
+
+    .hero-content p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 420px;
+      margin: 0 auto 40px;
+      letter-spacing: 0.5px;
+      font-weight: 300;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 40px;
+      background: transparent;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 400;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: 1px solid var(--accent);
+      border-radius: 0;
+      transition: background 0.3s, color 0.3s;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+      color: #000;
+    }
+
+    /* Sections */
+    section {
+      padding: 100px 24px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      text-align: center;
+      margin-bottom: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .section-title span {
+      color: var(--accent-dim);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 56px;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+    }
+
+    /* About */
+    #about {
+      background: var(--bg-soft);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.3fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .about-photo {
+      position: relative;
+    }
+
+    .about-photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+
+    .about-photo::after {
+      content: '';
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: -12px;
+      bottom: -12px;
+      border: 1px solid var(--border-light);
+      z-index: -1;
+      opacity: 0.6;
+    }
+
+    .about-text h3 {
+      font-size: 1.35rem;
+      margin-bottom: 24px;
+      letter-spacing: 2px;
+      color: var(--accent);
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      font-size: 0.98rem;
+      line-height: 1.75;
+    }
+
+    .about-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat {
+      text-align: left;
+    }
+
+    .stat strong {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 1.7rem;
+      color: var(--accent);
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+
+    .stat span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Gallery */
+    #portfolio {
+      background: var(--bg);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 3/2;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%);
+      transition: transform 0.5s ease, filter 0.45s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.04);
+      filter: grayscale(0%);
+    }
+
+    .gallery-item .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.35s;
+      display: flex;
+      align-items: flex-end;
+      padding: 18px;
+    }
+
+    .gallery-item:hover .overlay {
+      opacity: 1;
+    }
+
+    .gallery-item .overlay span {
+      color: #fff;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Contacts */
+    #contacts {
+      background: var(--bg-soft);
+    }
+
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+
+    .contact-info h3 {
+      font-size: 1.2rem;
+      margin-bottom: 18px;
+      letter-spacing: 2px;
+      color: var(--accent);
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    .contact-details {
+      margin-top: 32px;
+    }
+
+    .contact-details a {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      transition: color 0.25s;
+    }
+
+    .contact-details a:hover {
+      color: var(--accent-dim);
+    }
+
+    .contact-details svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Form */
+    .contact-form {
+      background: var(--bg-card);
+      padding: 36px;
+      border: 1px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 0;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color 0.25s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent-dim);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    .form-error {
+      color: #b0b0b0;
+      font-size: 0.8rem;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 24px;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+
+    /* Footer */
+    footer {
+      background: #000;
+      padding: 44px 24px 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-content {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .footer-copy {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-social a {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.25s, background 0.25s;
+    }
+
+    .footer-social a:hover {
+      border-color: var(--accent);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .footer-social svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--text-muted);
+      transition: fill 0.25s;
+    }
+
+    .footer-social a:hover svg {
+      fill: var(--accent);
+    }
+
+    .footer-contacts {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .footer-contacts a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      transition: color 0.25s;
+    }
+
+    .footer-contacts a:hover {
+      color: var(--accent);
+    }
+
+    /* Mobile */
+    @media (max-width: 900px) {
+      .about-grid,
+      .contacts-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      section {
+        padding: 70px 20px;
+      }
+
+      .about-photo {
+        max-width: 320px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-container {
+        height: 64px;
+        padding: 0 16px;
+      }
+
+      nav ul {
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: rgba(5, 5, 5, 0.98);
+        flex-direction: column;
+        align-items: center;
+        padding: 32px 0;
+        gap: 26px;
+        transform: translateY(-130%);
+        transition: transform 0.35s ease;
+        border-bottom: 1px solid var(--border);
+        z-index: 999;
+      }
+
+      nav ul.open {
+        transform: translateY(0);
+      }
+
+      .burger {
+        display: flex;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .gallery-item {
+        aspect-ratio: 4/3;
+      }
+
+      .about-stats {
+        flex-wrap: wrap;
+        gap: 24px;
+        justify-content: space-between;
+      }
+
+      .stat strong {
+        font-size: 1.4rem;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+      }
+
+      .footer-contacts {
+        justify-content: center;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .hero-content h1 {
+        letter-spacing: 2px;
+        font-size: 2.2rem;
+      }
+
+      .hero-content p {
+        font-size: 0.95rem;
+        padding: 0 10px;
+      }
+
+      .btn {
+        padding: 12px 28px;
+        font-size: 0.75rem;
+      }
+
+      .contact-form {
+        padding: 24px 18px;
+      }
+
+      .section-title {
+        letter-spacing: 2px;
+      }
+
+      .about-text p {
+        font-size: 0.95rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .gallery {
+        gap: 10px;
+      }
+      .logo {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="logo">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z"/>
+          <path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
+        </svg>
+        Илья Белоусов
+      </a>
+      <nav>
+        <ul id="nav-menu">
+          <li><a href="#home">Главная</a></li>
+          <li><a href="#about">Обо мне</a></li>
+          <li><a href="#portfolio">Портфолио</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+      <button class="burger" id="burger" aria-label="Меню">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" style="position: relative;">
+    <!-- Gothic corner ornaments -->
+    <svg class="gothic-ornament top-left" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 10 L10 40 M10 10 L40 10" stroke="white" stroke-width="1.5"/>
+      <path d="M10 10 Q25 25 40 40" stroke="white" stroke-width="1"/>
+      <circle cx="10" cy="10" r="3" fill="white"/>
+      <path d="M20 10 L20 25 M10 20 L25 20" stroke="white" stroke-width="0.8" opacity="0.6"/>
+    </svg>
+    <svg class="gothic-ornament top-right" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 10 L10 40 M10 10 L40 10" stroke="white" stroke-width="1.5"/>
+      <path d="M10 10 Q25 25 40 40" stroke="white" stroke-width="1"/>
+      <circle cx="10" cy="10" r="3" fill="white"/>
+      <path d="M20 10 L20 25 M10 20 L25 20" stroke="white" stroke-width="0.8" opacity="0.6"/>
+    </svg>
+    <svg class="gothic-ornament bottom-left" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 10 L10 40 M10 10 L40 10" stroke="white" stroke-width="1.5"/>
+      <path d="M10 10 Q25 25 40 40" stroke="white" stroke-width="1"/>
+      <circle cx="10" cy="10" r="3" fill="white"/>
+    </svg>
+    <svg class="gothic-ornament bottom-right" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 10 L10 40 M10 10 L40 10" stroke="white" stroke-width="1.5"/>
+      <path d="M10 10 Q25 25 40 40" stroke="white" stroke-width="1"/>
+      <circle cx="10" cy="10" r="3" fill="white"/>
+    </svg>
+
+    <div class="hero-content">
+      <h1>Илья Белоусов<span>Фотограф</span></h1>
+      <p>Более двух тысяч съёмок. Машины, пейзажи, концерты, заброшенные места.</p>
+      <a href="#portfolio" class="btn">Смотреть работы</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">Обо мне</h2>
+      <p class="section-subtitle">Кто стоит за камерой</p>
+      <div class="about-grid">
+        <div class="about-photo">
+          <img src="images/logo-iluxa.jpg" alt="Iluxa — Илья Белоусов" loading="lazy">
+        </div>
+        <div class="about-text">
+          <h3>Илья Белоусов</h3>
+          <p>Меня зовут Илья Белоусов, я фотограф. У меня пока нет коммерческого опыта и ни одного платного клиента — но это не про отсутствие практики, а про то, что я снимаю не ради заказов, а ради самого процесса. За плечами — больше двух тысяч съёмок. Это не проекты по техническому заданию, а мой личный архив мгновений: кадры, которые хотелось сохранить, потому что они цепляли взгляд или отзывались внутри.</p>
+          <p>Я фотографирую всё, что кажется интересным. Особенно люблю машины — но не как товар, а как объекты с характером. Мне нравится ловить их в движении: когда линии кузова сливаются с дорогой, скорость становится рисунком. Или, наоборот, в тишине — когда на гладкой поверхности отражаются небо, здания, облака, случайные блики. В таких снимках для меня главное — не техника, а настроение: покой, динамика, блеск, тень, игра света на металле.</p>
+          <p>Пейзажи — это мой способ рассказать о состоянии. Мне не нужны только «открыточные» виды. Хочется передать ощущение: как туман стелется над рекой, как закат рисует длинные тени, как одинокое дерево будто держит на себе весь простор поля. Я ищу в кадре эмоцию — спокойствие, лёгкую грусть, восторг, предвкушение. Для меня фотография — это способ замедлиться и заметить, как мир меняется каждую секунду.</p>
+          <p>Концерты — отдельный мир, где всё живёт: свет, звук, дыхание толпы. Я стараюсь снимать не только артистов на сцене, но и то, что происходит вокруг: взгляды зрителей, поднятые руки, цветные лучи, дым, ритм. Для меня важно поймать момент, когда музыка становится видимой. Это всегда про энергию и искренность — никакой постановки, только живой импульс.</p>
+          <p>Ещё одна важная часть моего творчества — заброшенные места. В них столько тишины и истории, что придумывать сюжет не нужно: сами стены, облупившаяся краска, старые вывески, забытые предметы — уже готовая драма. Я работаю со светом и фактурой, чтобы показать не просто руины, а атмосферу, которую эти места хранят. Иногда достаточно одного луча, падающего сквозь разбитое окно, чтобы кадр ожил.</p>
+          <p>При этом сам я не люблю быть в кадре. Мне интереснее наблюдать, чем быть объектом внимания. Пусть камера будет моими глазами, а не зеркалом. Оставаясь по ту сторону объектива, я могу полностью сосредоточиться на моменте и не отвлекаться. Для меня это не скромность, а выбор: я хочу, чтобы в центре внимания было то, что меня поразило, а не я сам.</p>
+          <p>Две тысячи с лишним съёмок — это не про количество, а про привычку видеть. За это время я научился замечать детали, чувствовать свет, выстраивать композицию не по правилам из учебников, а по внутреннему ощущению. У меня ещё нет устоявшегося «фирменного» стиля — и я не тороплюсь его придумывать. Сейчас мне важнее сохранять свежесть взгляда и не превращать фотографию в рутину.</p>
+          <p>Моё портфолио — это лаборатория идей. Здесь есть и смелые эксперименты, и спокойные, почти медитативные кадры. Я открыт к новым темам и форматам, готов пробовать разные подходы, но хочу всегда оставлять в снимках главное — искренность.</p>
+          <p>Сейчас я ищу свою аудиторию и свои проекты. Хочу, чтобы мои фотографии находили отклик у тех, кто тоже замечает мелочи и чувствует атмосферу. Если вы задумали проект, где важна не глянцевая идеальность, а настоящая эмоция — мне будет интересно поработать вместе. Я не обещаю стандартных красивых картинок, но обещаю, что буду смотреть внимательно и снимать честно.</p>
+          <div class="about-stats">
+            <div class="stat">
+              <strong>0</strong>
+              <span>лет коммерч. опыта</span>
+            </div>
+            <div class="stat">
+              <strong>2000+</strong>
+              <span>съёмок</span>
+            </div>
+            <div class="stat">
+              <strong>0</strong>
+              <span>платных клиентов</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section id="portfolio">
+    <div class="container">
+      <h2 class="section-title">Портфолио</h2>
+      <p class="section-subtitle">Избранные кадры из архива</p>
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="images/drift-cars.jpg" alt="Дрифт" loading="lazy">
+          <div class="overlay"><span>Машины · Дрифт</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/abandoned-interior.jpg" alt="Заброшенный интерьер" loading="lazy">
+          <div class="overlay"><span>Заброшка · Интерьер</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/dark-city.jpg" alt="Город перед грозой" loading="lazy">
+          <div class="overlay"><span>Город · Перед грозой</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/concert-bw.jpg" alt="Концерт" loading="lazy">
+          <div class="overlay"><span>Концерт · Энергия</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/sea-rays.jpg" alt="Море и лучи" loading="lazy">
+          <div class="overlay"><span>Пейзаж · Лучи</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/abandoned-outdoor.jpg" alt="Заброшенное здание" loading="lazy">
+          <div class="overlay"><span>Заброшка · Двор</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/concert-hearts.jpg" alt="Концерт" loading="lazy">
+          <div class="overlay"><span>Концерт · Толпа</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/sunset-tower.jpg" alt="Закат с башней" loading="lazy">
+          <div class="overlay"><span>Пейзаж · Закат</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/night-bridge.jpg" alt="Мост ночью" loading="lazy">
+          <div class="overlay"><span>Город · Ночной мост</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/sunset-bridge.jpg" alt="Закат под мостом" loading="lazy">
+          <div class="overlay"><span>Пейзаж · Мост</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/lake.jpg" alt="Озеро" loading="lazy">
+          <div class="overlay"><span>Пейзаж · Озеро</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/canal.jpg" alt="Канал" loading="lazy">
+          <div class="overlay"><span>Пейзаж · Канал</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/pink-sky.jpg" alt="Розовое небо" loading="lazy">
+          <div class="overlay"><span>Пейзаж · Небо</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/park.jpg" alt="Парк" loading="lazy">
+          <div class="overlay"><span>Пейзаж · Парк</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/blossoms.jpg" alt="Цветы" loading="lazy">
+          <div class="overlay"><span>Детали · Цветы</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacts -->
+  <section id="contacts">
+    <div class="container">
+      <h2 class="section-title">Контакты</h2>
+      <p class="section-subtitle">Напишите — обсудим идею</p>
+      <div class="contacts-grid">
+        <div class="contact-info">
+          <h3>Связь</h3>
+          <p>Отвечаю в Telegram. Можно также заполнить форму.</p>
+          <div class="contact-details">
+            <a href="tel:+79217580769">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+              +7 (921) 758-07-69
+            </a>
+            <a href="mailto:loliiluxa@gmail.com">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              loliiluxa@gmail.com
+            </a>
+            <a href="https://t.me/I_ILuxa" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+              @I_ILuxa
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form" id="form-wrapper">
+          <form id="contact-form" novalidate>
+            <div class="form-group">
+              <label for="name">Имя</label>
+              <input type="text" id="name" name="name" required placeholder="Как к вам обращаться">
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required placeholder="example@mail.ru">
+              <div class="form-error" id="email-error">Введите корректный email (должен содержать @)</div>
+            </div>
+            <div class="form-group">
+              <label for="message">Сообщение</label>
+              <textarea id="message" name="message" required placeholder="Опишите идею или проект..."></textarea>
+            </div>
+            <button type="submit" class="btn" style="width:100%">Отправить</button>
+          </form>
+          <div class="form-success" id="form-success">
+            Сообщение отправлено. Отвечу в ближайшее время.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-copy">
+        © 2026 Илья Белоусов. Все права защищены.
+      </div>
+      <div class="footer-social">
+        <a href="https://t.me/I_ILuxa" target="_blank" rel="noopener" aria-label="Telegram">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+        </a>
+        <a href="mailto:loliiluxa@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </a>
+      </div>
+      <div class="footer-contacts">
+        <a href="tel:+79217580769">+7 (921) 758-07-69</a>
+        <a href="mailto:loliiluxa@gmail.com">loliiluxa@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const burger = document.getElementById('burger');
+    const navMenu = document.getElementById('nav-menu');
+
+    burger.addEventListener('click', () => {
+      navMenu.classList.toggle('open');
+    });
+
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+      });
+    });
+
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('nav a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    const form = document.getElementById('contact-form');
+    const emailInput = document.getElementById('email');
+    const emailError = document.getElementById('email-error');
+    const formSuccess = document.getElementById('form-success');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      if (!email.includes('@') || email.indexOf('@') === 0 || email.indexOf('@') === email.length - 1) {
+        emailError.style.display = 'block';
+        emailInput.focus();
+        return;
+      }
+      emailError.style.display = 'none';
+      form.style.display = 'none';
+      formSuccess.style.display = 'block';
+    });
+
+    emailInput.addEventListener('input', () => {
+      emailError.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
